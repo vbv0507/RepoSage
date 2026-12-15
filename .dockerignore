@@ -1,0 +1,13 @@
+.git
+.env
+backend/.env
+backend/.venv
+backend/__pycache__
+**/__pycache__
+**/*.pyc
+backend/chroma_data
+backend/cloned_repos
+backend/tests
+frontend
+node_modules
+**/node_modules
