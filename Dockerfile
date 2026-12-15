@@ -20,4 +20,4 @@ ENV HOME=/home/appuser \
 
 EXPOSE 7860
 
-CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-7860} --timeout-keep-alive 300"]
+CMD ["sh", "-c", "PORT_VAL=\"${PORT:-7860}\"; case \"$PORT_VAL\" in ''|*[!0-9]*) echo \"WARNING: invalid PORT='$PORT_VAL', falling back to 7860\" >&2; PORT_VAL=7860 ;; esac; exec uvicorn main:app --host 0.0.0.0 --port \"$PORT_VAL\" --timeout-keep-alive 300"]
